@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terug gezond</title>
+<style>
+
+:root{--bg:#eef3f2;--sf:#fff;--ink:#17302f;--mut:#5a6e6c;--ac:#2f6f6b;--acs:#d9ebe8;--wn:#a8481f;--wns:#f8e6dc;--bd:#cfdcda;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#101a19;--sf:#18262a;--ink:#e3eeec;--mut:#9fb3b0;--ac:#7cc4bd;--acs:#21393a;--wn:#f0a77f;--wns:#3a2418;--bd:#2c4140;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 16px 48px}
+h1{font:600 26px/1.2 Georgia,serif;margin:8px 0 4px}h2{font:600 19px/1.3 Georgia,serif;margin:0 0 8px}h3{font-size:15px;margin:10px 0 2px}
+p{margin:0 0 10px}.sm{font-size:14px;color:var(--mut)}
+nav{display:flex;gap:6px;overflow-x:auto;margin:12px 0}
+nav button{flex:0 0 auto;border:1px solid var(--bd);background:var(--sf);color:var(--ink);padding:9px 14px;border-radius:20px;font:inherit;font-size:14px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+section{display:none}section.on{display:block}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.warn{background:var(--wns);border-color:var(--wn)}.warn strong{color:var(--wn)}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 3px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.btn{background:var(--ac);color:var(--bg);border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:600;margin:10px 6px 0 0;cursor:pointer}
+.btn.g{background:none;color:var(--ink);border:1px solid var(--bd);padding:7px 10px;font-weight:400;font-size:14px;margin:6px 6px 0 0}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--acs);margin:0 4px 4px 0}
+.chk label{display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0}.chk input{width:auto}
+.ex{border-top:1px solid var(--bd);padding-top:10px;margin-top:10px}.ex.done{opacity:.6}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid var(--bd);text-align:left}
+.wrap{overflow-x:auto}
+.b,.f,.d{fill:none;stroke-linecap:round;stroke-linejoin:round}.b{stroke:var(--ink);stroke-width:3}.f{stroke:var(--mut);stroke-width:2}.d{stroke:var(--ac);stroke-width:6}
+svg.il{width:100%;max-width:420px;display:block;margin:8px 0}svg text{fill:var(--mut);font-size:10px}
+details summary{cursor:pointer;font-weight:600;margin-top:6px}
+
+.sub{color:var(--mut);margin-bottom:14px}.row{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.tag.w{background:var(--wns);color:var(--wn)}.btn.ghost{background:none;color:var(--mut);border:1px solid var(--bd);padding:6px 10px;margin:0;font-size:13px;font-weight:400}
+.ev{border-left:4px solid var(--ac);padding-left:10px;margin-bottom:12px}.ev.e2{border-color:#b8923a}.ev.e3{border-color:#7a6aa8}.ev.e4{border-color:var(--wn)}.ev h3{margin:0 0 2px;font-size:15px}
+textarea{min-height:64px}
+.mod{display:none}.mod.on{display:block}
+nav.top{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;margin-top:0}
+nav.top button{font-weight:600;font-size:15px}
+
+</style>
+</head>
+<body>
+<main>
+<h1>Terug gezond</h1>
+<nav class="top" role="tablist" id="topnav"></nav>
+
+<div class="mod" id="m-training">
+<h2>Thuistraining</h2>
+<p class="sub">Kracht, spierbehoud en dagelijkse beweging voor de komende zes maanden. Rustig opbouwen, in je eigen tempo.</p>
+<div class="card warn"><strong>Stop met trainen</strong> bij pijn op de borst, ernstige kortademigheid, duizeligheid of andere ernstige klachten, en zoek zo nodig medische hulp. Train nooit door pijn heen. Adem rustig door en houd je adem niet langdurig in. Deze app vervangt geen medisch advies.</div>
+<nav role="tablist" id="ttabs"></nav>
+
+<section id="t-vandaag"></section>
+<section id="t-oef"></section>
+<section id="t-plank"></section>
+<section id="t-wandel"></section>
+<section id="t-kracht"></section>
+<section id="t-agenda"></section>
+<section id="t-start"></section>
+
+</div>
+
+<div class="mod" id="m-voeding">
+<h2>Voeding</h2>
+<p class="sub">Wat eet ik wanneer, en hoeveel eiwit en vezels streef ik na. Water, koffie en thee zonder suiker zijn je dranken.</p>
+<div class="card warn"><strong>Algemene richtlijnen, geen persoonlijk dieetadvies.</strong> Laat hoeveelheden bij prediabetes bevestigen door je huisarts of een diëtist. Gebruik je bloedsuikerverlagende medicatie (zoals metformine of insuline), bespreek dan eerst hoe je eet en beweegt. Voel je je gestresst of dwangmatig bezig met eten, praat er dan over met je huisarts.</div>
+<nav role="tablist" id="ntabs"></nav>
+<section id="n-schema"></section><section id="n-week"></section><section id="n-recepten"></section><section id="n-lijst"></section><section id="n-log"></section><section id="n-profiel"></section>
+</div>
+
+<div class="mod" id="m-oliën">
+<h2>Mijn essentiële oliën</h2>
+<p class="sub">Een aangename aanvulling op je gezonde levensstijl. Je voortgang in gewicht, buikomtrek, beweging, spierkracht, voeding en medische waarden blijft het belangrijkste.</p>
+<nav role="tablist" id="otabs"></nav>
+
+<section id="t-oliën">
+ <div id="ask" class="card warn" hidden><strong>Eerst je oliën invullen.</strong> Ik doe pas suggesties voor een ontspanningsmoment als ik weet welke oliën je hebt. Voeg hieronder je eerste olie toe.</div>
+ <div class="card">
+  <h2 id="ftitle">Olie toevoegen</h2>
+  <form id="f" onsubmit="return false">
+   <label for="naam">Naam van de olie</label><input id="naam" required>
+   <label for="merk">Merk</label><input id="merk" value="doTERRA">
+   <label for="sam">Samenstelling (indien bekend)</label><textarea id="sam"></textarea>
+   <label for="geb">Gebruiksaanwijzing op het etiket</label><textarea id="geb" placeholder="Neem de tekst over zoals op het etiket staat"></textarea>
+   <label for="ver">Vervaldatum</label><input id="ver" type="date">
+   <label for="hoe">Hoe gebruik ik deze olie?</label>
+   <select id="hoe"><option>Diffuser</option><option>Ruiken aan het flesje of een geurdoekje</option><option>Verdund op de huid (volgens etiket of advies van een deskundige)</option><option>Anders</option></select>
+   <button class="btn" id="save">Olie opslaan</button>
+   <button class="btn ghost" id="cancel" hidden>Annuleren</button>
+  </form>
+ </div>
+ <div id="list"></div>
+</section>
+
+<section id="t-bewijs">
+ <div class="card warn"><strong>Belangrijk.</strong> Essentiële oliën zijn geen vervanging voor voeding, beweging, medische opvolging of voorgeschreven medicatie.</div>
+ <div class="ev"><h3>Wetenschappelijk aangetoond bij mensen</h3><p class="sm">Geen enkele essentiële olie is aangetoond als behandeling van prediabetes of voor gewichtsverlies. Voor geuren bestaat hooguit beperkt en wisselend bewijs voor een kortdurend gevoel van ontspanning; de studies zijn vaak klein en van wisselende kwaliteit.</p></div>
+ <div class="ev e2"><h3>Voorlopig onderzoek bij dieren of in het lab</h3><p class="sm">Dierstudies en celonderzoek zijn een eerste stap en zeggen niet dat het bij mensen werkt. Wat daar gevonden wordt, gebruik ik niet als belofte.</p></div>
+ <div class="ev e3"><h3>Traditioneel gebruik</h3><p class="sm">Veel oliën worden al lang gebruikt voor geur en sfeer. Dat is een traditie en geen bewijs voor een medisch effect.</p></div>
+ <div class="ev e4"><h3>Onvoldoende bewijs</h3><p class="sm">Er is geen betrouwbaar bewijs dat essentiële oliën visceraal vet afbreken, suiker verbranden, de insulinegevoeligheid verbeteren of prediabetes genezen. Deze app maakt zulke claims niet en koppelt het gebruik van een olie nooit aan je gewicht of bloedsuikerwaarden.</p></div>
+</section>
+
+<section id="t-rust">
+ <div class="card">
+  <h2>Ontspanning met geur</h2>
+  <p class="sm">Optioneel, en alleen ter ondersteuning van je welzijn. Het is geen behandeling voor prediabetes of gewichtsverlies.</p>
+  <div id="rustempty" class="warn card" hidden>Voeg eerst je oliën toe op het tabblad ‘Mijn oliën’.</div>
+  <form id="g" onsubmit="return false">
+   <label for="gol">Welke olie?</label><select id="gol"></select>
+   <label for="gmo">Tijdens welk moment?</label>
+   <select id="gmo"><option>Een ontspanningsmoment</option><option>Een rustige ademhalingsoefening</option><option>Een wandeling</option><option>Een moment voor het slapengaan</option></select>
+   <label for="gaa">Hoe aangenaam vond ik de geur?</label>
+   <select id="gaa"><option value="1">1 – niet aangenaam</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5 – heel aangenaam</option></select>
+   <label for="gru">Voelde ik me rustiger?</label>
+   <select id="gru"><option>Ja</option><option>Een beetje</option><option>Nee</option><option>Weet ik niet</option></select>
+   <button class="btn" id="gsave">Moment opslaan</button>
+  </form>
+ </div>
+ <div id="glist"></div>
+ <p class="sm">Dit is mijn eigen ervaring van het moment en zegt niets over mijn gewicht of bloedsuiker.</p>
+</section>
+
+<section id="t-veilig">
+ <div class="card warn"><strong>Essentiële oliën zijn sterk geconcentreerd.</strong> Ze kunnen huidirritatie, allergische reacties of andere bijwerkingen geven.</div>
+ <div class="card">
+  <ul>
+   <li>Neem essentiële oliën niet in en doe ze niet in drinkwater.</li>
+   <li>Breng ze niet zonder deskundig advies op de huid aan.</li>
+   <li>Twijfel je over een olie? Controleer het etiket en de volledige productnaam, en vraag advies aan je arts of apotheker.</li>
+   <li>Gebruik je medicatie of heb je een medische aandoening? Overleg dan eerst met je arts of apotheker.</li>
+   <li>Stop bij klachten en vraag medisch advies.</li>
+  </ul>
+ </div>
+</section>
+
+</div>
+</main>
+<script>
+(function(){
+
+const TABS=[["vandaag","Vandaag"],["oef","Oefeningen"],["plank","Planking"],["wandel","Wandelen"],["kracht","Vooruitgang"],["agenda","Agenda"],["start","Start"]];
+const MONTH=["Maand 1: de oefeningen leren, rustig beginnen","Maand 2: regelmaat opbouwen","Maand 3: geleidelijk meer herhalingen of sets","Maand 4: moeilijkheid verhogen wanneer dat veilig kan","Maand 5: kracht, conditie en evenwicht verder verbeteren","Maand 6: vooruitgang evalueren en een onderhoudsprogramma maken"];
+const SETS=[1,2,2,2,3,2],REPS=[8,8,10,10,12,10],REST=[60,60,60,75,75,60];
+const PL=["Plank tegen de muur","Plank op een stevige tafel of bank","Plank op de knieën","Gewone plank op de onderarmen"];
+const EX=[
+{id:"stoel",n:"Opstaan en gaan zitten op een stoel",sp:"Bovenbenen, billen",u:"Zit op de voorste helft van een stevige stoel (tegen de muur). Voeten heupbreed. Leun licht voorover, duw door je voeten en sta rechtop. Zak langzaam terug.",v:["Met je handen op de zitting of armleuning duwen","Zonder handen, armen gekruist voor de borst","Zonder handen, met een handgewicht tegen de borst, langzaam neerzitten"],f:"Knieën die naar binnen vallen; laten ploffen op de stoel.",w:"Pijn in de knieën of heupen: kies de makkelijkere variant of stop."},
+{id:"squat",n:"Squats (eventueel met stoel)",sp:"Bovenbenen, billen, romp",u:"Sta heupbreed, tenen licht naar buiten. Duw je billen naar achter alsof je gaat zitten, borst omhoog. Ga zo diep als comfortabel en kom weer omhoog.",v:["Tot net boven de stoel, met stoel achter je","Vrije squat, half diep","Goblet squat: handgewicht vast tegen de borst, langzaam zakken"],f:"Hielen die loskomen; ronde rug; knieën naar binnen.",w:"Scherpe pijn in knie of rug: stoppen."},
+{id:"push",n:"Push-ups tegen de muur",sp:"Borst, schouders, achterkant van de armen",u:"Sta op armlengte van de muur, handen op schouderhoogte. Buig je ellebogen en breng je borst naar de muur, duw terug. Houd je lichaam in één lijn.",v:["Dicht bij de muur, kleine beweging","Op armlengte, volledige beweging","Handen op een stevige tafel of aanrecht (lager)"],f:"Hangende heupen; ellebogen ver naar buiten.",w:"Pijn in polsen of schouders: handen breder of verder omhoog."},
+{id:"roei",n:"Roeien met een handgewicht",sp:"Rug, achterkant van de schouders, biceps",u:"Zet één hand en één knie op een stevige tafel of stoel, rug vlak. Neem een handgewicht in de andere hand, arm hangt gestrekt naar beneden. Trek je elleboog langs je lichaam omhoog naar achteren, knijp je schouderblad samen en laat gecontroleerd zakken. Wissel van kant.",v:["Zonder gewicht, één hand op de tafel","Met een licht handgewicht, één hand op de tafel","Met een zwaarder handgewicht"],f:"Ronde rug; ruk aan het gewicht; draaiende romp.",w:"Kies een gewicht waarmee je rug vlak blijft. Scherpe pijn in de schouder of rug: stoppen."},
+{id:"brug",n:"Heupbrug op een mat",sp:"Billen, achterkant bovenbenen, onderrug",u:"Lig op je rug, knieën gebogen, voeten plat. Duw je heupen omhoog tot schouders–heupen–knieën op één lijn zijn. Even vasthouden, langzaam zakken.",v:["Heupen een klein stukje omhoog","Volledige heupbrug met 2 sec vasthouden","Heupbrug met een handgewicht op je heupen"],f:"Onderrug te hol; knieën die uitzakken.",w:"Kramp in de achterkant van het been of pijn in de onderrug: lager blijven of stoppen."},
+{id:"teen",n:"Op de tenen staan",sp:"Kuiten, enkels, evenwicht",u:"Sta achter een stoel of aan het aanrecht. Kom langzaam omhoog op je tenen, even vasthouden, langzaam zakken.",v:["Met beide handen steun","Met één vinger steun","Zonder steun, of op één been met steun"],f:"Te snel; enkels die naar buiten kantelen.",w:"Duizelig of onzeker: blijf dichtbij steun."},
+{id:"bird",n:"Bird-dog (romp)",sp:"Rug, buik, billen, evenwicht",u:"Begin op handen en knieën. Strek een arm naar voren en het tegenovergestelde been naar achteren, houd je rug vlak. Terug en wissel (herhalingen per kant).",v:["Alleen het been strekken, knie op de grond","Arm en tegenovergesteld been, 2 sec vasthouden","Met een kleine tik van elleboog naar knie in het midden"],f:"Draaiende heupen; hol maken van de rug.",w:"Pijn in polsen of knieën: leg een opgevouwen handdoek onder, of stop."},
+{id:"plank",n:"Planking",sp:"Buikspieren, romp, schouders",u:"Houd je lichaam in een rechte lijn van hoofd tot hielen, buik licht aangespannen, adem rustig door. Stop zodra je houding verslechtert.",v:PL,f:"Hangende heupen; billen te hoog; adem inhouden.",w:"Pijn in de onderrug of schouders: stop en kies een makkelijkere variant.",unit:"sec"}];
+const MEDQ=[["hart","Ik heb hart- of vaatproblemen"],["evenwicht","Ik heb problemen met evenwicht"],["med","Ik gebruik medicatie die mijn bloedsuiker kan beïnvloeden"],["andere","Ik heb andere medische beperkingen"]];
+const PAT={"2a":[1,4],"2b":[2,5],"2c":[3,6],"3":[1,3,5]};
+const DAYN=["zo","ma","di","wo","do","vr","za"];
+
+let S={profile:null,sessions:[],lv:{},plank:[],walk:[],kracht:[],pain:{}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d);return z.getFullYear()+"-"+String(z.getMonth()+1).padStart(2,"0")+"-"+String(z.getDate()).padStart(2,"0")};
+const today=()=>iso(new Date());
+const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("nl-NL",{weekday:"short",day:"numeric",month:"short"});
+function load(){try{const r=localStorage.getItem("tg_training");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}}
+function save(){try{localStorage.setItem("tg_training",JSON.stringify(S))}catch(e){}}
+function mIdx(d){if(!S.profile)return 0;const n=Math.floor((new Date(d+"T00:00:00")-new Date(S.profile.start+"T00:00:00"))/864e5/30.44);return Math.max(0,Math.min(5,n))}
+const lv=id=>S.lv[id]==null?0:S.lv[id];
+const best=()=>S.plank.filter(p=>p.ok).reduce((m,p)=>Math.max(m,p.sec),0);
+function nExercises(){const t=S.profile?+S.profile.tijd:30;return t>=30?7:t>=20?6:5}
+
+function show(k){TABS.forEach(([i])=>{$("t-"+i).classList.toggle("on",i===k);$("tab-"+i).setAttribute("aria-selected",i===k)});}
+$("ttabs").innerHTML=TABS.map(([k,l])=>`<button role="tab" id="tab-${k}" onclick="T.show('${k}')">${l}</button>`).join("");
+
+function dose(e,m){
+ const L=lv(e.id);
+ if(e.unit==="sec"){const b=best();const s=b?Math.max(10,Math.round(b*0.7)):10;return `${SETS[m]} sets van ${s} sec`}
+ if(e.id==="bird")return `${SETS[m]} sets van ${Math.max(5,REPS[m]-2)} herhalingen per kant`;
+ return `${SETS[m]} sets van ${REPS[m]} herhalingen`}
+
+/* ILLUSTRATIES (zijaanzicht, begin en eind) */
+const L=(p,c="b")=>`<polyline class="${c}" points="${p.map(a=>a.join(",")).join(" ")}"/>`;
+const HD=(x,y)=>`<circle class="b" cx="${x}" cy="${y}" r="6"/>`;
+const FL=L([[4,82],[118,82]],"f"),WALL=L([[96,10],[96,82]],"f"),TAB=L([[84,52],[114,52]],"f")+L([[112,52],[112,82]],"f");
+const CH=L([[28,30],[28,56],[52,56],[50,82]],"f")+L([[30,56],[30,82]],"f");
+const DB=(x,y)=>L([[x-5,y],[x+5,y]],"d");
+const ILL={
+stoel:[FL+CH+L([[44,30],[40,52],[62,54],[62,80],[70,80]])+HD(46,22)+L([[44,30],[54,38]]),FL+CH+L([[60,26],[58,50],[60,66],[60,80],[68,80]])+HD(61,18)+L([[60,26],[68,36]]),"Zitten","Rechtop staan"],
+squat:[FL+L([[60,24],[60,48],[60,66],[60,80],[68,80]])+HD(60,16)+L([[60,26],[76,28]]),FL+L([[62,38],[46,60],[70,62],[66,80],[74,80]])+HD(66,31)+L([[62,40],[80,42]]),"Start","Onderaan"],
+push:[FL+WALL+L([[40,80],[59,54],[78,28]])+HD(83,22)+L([[78,28],[94,30]]),FL+WALL+L([[40,80],[62,57],[84,34]])+HD(89,28)+L([[84,34],[80,46],[94,34]]),"Start","Borst naar de muur"],
+roei:[FL+TAB+L([[36,80],[38,64],[42,48],[74,40]])+HD(82,38)+L([[74,40],[88,51]])+L([[74,40],[74,62]])+DB(74,64),FL+TAB+L([[36,80],[38,64],[42,48],[74,40]])+HD(82,38)+L([[74,40],[88,51]])+L([[74,40],[60,46],[68,54]])+DB(68,56),"Arm gestrekt","Elleboog naar achter"],
+brug:[FL+L([[24,78],[48,78],[66,56],[72,80]])+HD(14,76)+L([[24,78],[42,80]]),FL+L([[24,78],[48,64],[72,50],[76,80]])+HD(14,76)+L([[24,78],[42,80]]),"Start","Heupen omhoog"],
+teen:[FL+L([[60,26],[60,48],[60,66],[60,80],[68,80]])+HD(60,18)+L([[60,28],[84,42]])+L([[84,36],[84,82]],"f"),FL+L([[60,18],[60,40],[60,58],[60,74],[68,80]])+HD(60,10)+L([[60,20],[84,42]])+L([[84,36],[84,82]],"f"),"Start","Op de tenen"],
+bird:[FL+L([[36,52],[66,52]])+HD(74,47)+L([[66,52],[66,80]])+L([[36,52],[36,80],[20,80]]),FL+L([[36,52],[66,52]])+HD(74,47)+L([[66,52],[66,80]])+L([[66,52],[98,46]])+L([[36,52],[36,80],[20,80]])+L([[36,52],[6,50]]),"Start","Arm en been gestrekt"],
+plank:[FL+WALL+L([[40,80],[59,54],[78,28]])+HD(83,22)+L([[78,28],[94,30]]),FL+L([[10,80],[45,70],[80,60]])+HD(89,55)+L([[80,60],[80,80],[96,80]]),"Muurplank","Plank op de onderarmen"]};
+function ill(id){const a=ILL[id];if(!a)return"";return `<svg class="il" viewBox="0 0 250 100" role="img" aria-label="Juiste houding: begin en eind"><g>${a[0]}</g><g transform="translate(125,0)">${a[1]}</g><text x="62" y="96" text-anchor="middle">${a[2]}</text><text x="187" y="96" text-anchor="middle">${a[3]}</text></svg>`}
+
+/* START / INTAKE */
+function renderStart(){
+ const p=S.profile||{};
+ const med=MEDQ.map(([k,l])=>`<label><input type="checkbox" id="m_${k}" ${p.med&&p.med[k]?"checked":""}> ${l}</label>`).join("");
+ const mat=[["gew","Handgewichten (dumbbells)"],["mat","Mat of zachte ondergrond"],["stoel","Stevige stoel"],["tafel","Stevige tafel of bank"]].map(([k,l])=>`<label><input type="checkbox" id="x_${k}" ${!p.mat||p.mat[k]?"checked":""}> ${l}</label>`).join("");
+ $("t-start").innerHTML=`<div class="card"><h2>Eerst een paar gegevens</h2><p class="sm">Zo kan het programma rustig en veilig worden afgestemd. Alles blijft op je eigen toestel.</p>
+ <label for="age">Leeftijd</label><input id="age" type="number" min="18" max="100" value="${esc(p.age)}">
+ <label for="wt">Huidig gewicht (kg)</label><input id="wt" type="number" step="0.1" value="${esc(p.wt)}">
+ <label for="fit">Huidige conditie</label><select id="fit">${["Laag","Matig","Goed"].map(o=>`<option ${p.fit===o?"selected":""}>${o}</option>`).join("")}</select>
+ <label for="exp">Ervaring met krachttraining</label><select id="exp">${["Geen","Een beetje","Redelijk"].map(o=>`<option ${p.exp===o?"selected":""}>${o}</option>`).join("")}</select>
+ <label for="tijd">Tijd per dag voor training (minuten)</label><select id="tijd">${[15,20,30,45].map(o=>`<option ${+p.tijd===o?"selected":""}>${o}</option>`).join("")}</select>
+ <h3>Materiaal thuis</h3><div class="chk">${mat}</div>
+ <h3>Vóór de start: heb je een van deze punten?</h3><div class="chk">${med}</div>
+ <label for="pat">Trainingsdagen</label><select id="pat"><option value="2a">2 dagen: maandag en donderdag</option><option value="2b">2 dagen: dinsdag en vrijdag</option><option value="2c">2 dagen: woensdag en zaterdag</option><option value="3">3 dagen: ma, wo, vr (alleen na overleg met je zorgverlener)</option></select>
+ <button class="btn" id="go">${S.profile?"Gegevens bijwerken":"Programma maken"}</button></div>`;
+ if(p.pat)$("pat").value=p.pat;
+ $("go").onclick=()=>{
+  const age=$("age").value,wt=$("wt").value;
+  if(!age||!wt){alert("Vul je leeftijd en gewicht in.");return}
+  const med={};MEDQ.forEach(([k])=>med[k]=$("m_"+k).checked);
+  const mat={};["gew","mat","stoel","tafel"].forEach(k=>mat[k]=$("x_"+k).checked);
+  const first=!S.profile;
+  S.profile={age,wt,fit:$("fit").value,exp:$("exp").value,tijd:$("tijd").value,mat,med,pat:$("pat").value,start:first?today():S.profile.start};
+  if(first||S.sessions.every(s=>s.done)||confirm("Je trainingsdagen opnieuw plannen? Nog niet voltooide trainingen worden vervangen."))genSessions();
+  save();renderAll();show("vandaag")}}
+function genSessions(){
+ const days=PAT[S.profile.pat],st=new Date(S.profile.start+"T00:00:00");
+ const mon=new Date(st);mon.setDate(st.getDate()-((st.getDay()+6)%7));
+ const keep=S.sessions.filter(s=>s.done);const out=[...keep];
+ for(let w=0;w<26;w++)days.forEach(d=>{const x=new Date(mon);x.setDate(mon.getDate()+w*7+(d-1));const ds=iso(x);if(x>=st&&!keep.some(k=>k.date===ds))out.push({id:"s"+ds,date:ds,done:false,note:"",skipped:[],ex:{}})});
+ S.sessions=out.sort((a,b)=>a.date<b.date?-1:1)}
+
+/* VANDAAG */
+function exCard(e,m,s){
+ const L=lv(e.id),st=s&&s.ex[e.id];
+ return `<div class="ex ${st==="done"||st==="skip"?"done":""}"><h3>${esc(e.n)}</h3><p class="sm">${dose(e,m)} · rust ${REST[m]} sec tussen sets</p><span class="tag">${esc(e.v[L])}</span><details><summary>Toon houding</summary>${ill(e.id)}</details>
+ <p class="sm">${esc(e.sp)}</p>
+ <button class="btn g" onclick="T.mark('${s.id}','${e.id}','done')">${st==="done"?"Gedaan ✓":"Gedaan"}</button>
+ <button class="btn g" onclick="T.mark('${s.id}','${e.id}','skip')">${st==="skip"?"Overgeslagen":"Overslaan"}</button>
+ <button class="btn g" onclick="T.fb('${e.id}','hard')">Te moeilijk</button>
+ <button class="btn g" onclick="T.fb('${e.id}','easy')">Te gemakkelijk</button>
+ <button class="btn g" onclick="T.fb('${e.id}','pain')">Pijn</button></div>`}
+function renderVandaag(){
+ if(!S.profile){$("t-vandaag").innerHTML=`<div class="card"><h2>Welkom</h2><p>Vul eerst enkele gegevens in zodat ik je programma veilig kan afstemmen.</p><button class="btn" onclick="T.show('start')">Naar Start</button></div>`;return}
+ const t=today();const s=S.sessions.find(x=>!x.done&&x.date>=t)||S.sessions.find(x=>!x.done);
+ const needMed=Object.values(S.profile.med||{}).some(Boolean);
+ let h=needMed?`<div class="card warn"><strong>Bespreek dit programma eerst met je arts of kinesitherapeut</strong>, omdat je medische punten hebt aangegeven. Medicatie die je bloedsuiker beïnvloedt, kan invloed hebben op training: vraag daar advies over.</div>`:"";
+ const painNote=Object.entries(S.pain).filter(([k,d])=>d>=iso(new Date(Date.now()-7*864e5))).map(([k])=>EX.find(e=>e.id===k).n);
+ if(painNote.length)h+=`<div class="card warn"><strong>Rust en herstel:</strong> je meldde pijn bij ${esc(painNote.join(", "))}. Deze oefeningen blijven op een lager niveau en worden niet verhoogd. Houdt de pijn aan, bespreek dat dan met je zorgverlener.</div>`;
+ if(!s){$("t-vandaag").innerHTML=h+`<div class="card"><h2>Alles afgerond</h2><p>Je hebt je zesmaandenprogramma doorlopen. Bekijk bij Vooruitgang hoe ver je gekomen bent en kies een haalbaar onderhoudsprogramma.</p></div>`;return}
+ const m=mIdx(s.date);const list=EX.slice(0,nExercises());
+ h+=`<div class="card"><h2>${s.date===t?"Training van vandaag":"Volgende training: "+fmt(s.date)}</h2><p class="sm">${MONTH[m]} · ongeveer ${S.profile.tijd} minuten</p>
+ <p>Begin met 3 minuten rustig bewegen (marcheren op de plaats, armen en schouders losmaken). Elke oefening in je eigen tempo.</p>
+ ${list.map(e=>exCard(e,m,s)).join("")}
+ <label for="note">Hoe voelde ik me?</label><textarea id="note">${esc(s.note)}</textarea>
+ <button class="btn" onclick="T.finish('${s.id}')">Training voltooid</button>
+ <button class="btn g" onclick="T.show('agenda')">Verplaatsen</button></div>`;
+ const wk=weekWalk();
+ h+=`<div class="card"><h3>Korte beweegmomenten</h3><p class="sm">Zit je lang? Sta elk uur even op: 10 keer opstaan en zitten, of 2 minuten wandelen door het huis.</p><p class="sm">Wandelminuten deze week: ${wk} van je doel van ${walkGoal()}.</p></div>`;
+ $("t-vandaag").innerHTML=h}
+function mark(sid,eid,v){const s=S.sessions.find(x=>x.id===sid);s.ex[eid]=s.ex[eid]===v?null:v;save();renderVandaag()}
+function fb(id,k){
+ const e=EX.find(x=>x.id===id),max=e.v.length-1;
+ if(k==="pain"){S.pain[id]=today();S.lv[id]=Math.max(0,lv(id)-1);alert("Bedankt voor je melding. Rust uit en train niet door pijn heen. Ik verhoog deze oefening voorlopig niet. Houdt de pijn aan, bespreek het dan met je arts of kinesitherapeut.")}
+ else if(k==="hard")S.lv[id]=Math.max(0,lv(id)-1);
+ else{const p=S.pain[id];if(p&&p>=iso(new Date(Date.now()-7*864e5))){alert("Je meldde recent pijn bij deze oefening. Ik verhoog de moeilijkheid pas na een week zonder klachten.")}else S.lv[id]=Math.min(max,lv(id)+1)}
+ save();renderAll()}
+function finish(id){const s=S.sessions.find(x=>x.id===id);s.note=$("note").value;s.done=true;s.doneOn=today();save();renderAll();alert("Goed gedaan. Elke training telt.")}
+
+/* OEFENINGEN */
+function renderOef(){
+ const m=S.profile?mIdx(today()):0;
+ $("t-oef").innerHTML=EX.map(e=>`<div class="card"><h2>${esc(e.n)}</h2>${ill(e.id)}<p class="sm">Getrainde spieren: ${esc(e.sp)}</p><p>${esc(e.u)}</p>
+ <p><b>Aantal:</b> ${dose(e,m)}, ${REST[m]} sec rust tussen sets</p>
+ <details><summary>Varianten, fouten en waarschuwing</summary>
+ <p><b>Eenvoudiger:</b> ${esc(e.v[0])}</p><p><b>Basis:</b> ${esc(e.v[1])}</p><p><b>Moeilijker:</b> ${esc(e.v[e.v.length-1])}</p>
+ <p><b>Veelvoorkomende fouten:</b> ${esc(e.f)}</p><p><b>Let op:</b> ${esc(e.w)} Train niet door pijn heen.</p></details></div>`).join("")}
+
+/* PLANK */
+function chart(pts,lab){
+ if(pts.length<2)return `<p class="sm">Registreer minstens twee metingen om je vooruitgang te zien.</p>`;
+ const W=320,H=120,mx=Math.max(...pts.map(p=>p.y),1);
+ const xy=pts.map((p,i)=>[10+i*(W-20)/(pts.length-1),H-12-(p.y/mx)*(H-28)]);
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${lab}"><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="${xy.map(a=>a.join(",")).join(" ")}"/>${xy.map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="3.5" fill="var(--ac)"/>`).join("")}<text x="10" y="12" font-size="11" fill="var(--mut)">max ${mx} sec</text></svg>`}
+function renderPlank(){
+ const ok=S.plank.filter(p=>p.ok);
+ $("t-plank").innerHTML=`<div class="card"><h2>Planking</h2>${ill("plank")}
+ <p>Opbouw: muur, daarna tafel of bank, daarna knieën, en pas dan de gewone plank op de onderarmen. Begin met korte intervallen (10 seconden) en verleng alleen als je houding correct blijft.</p>
+ <p class="sm">Langer planken betekent niet automatisch dat je meer vet verliest. Het versterkt je romp en is één onderdeel van je programma.</p>
+ <label for="pl">Variant</label><select id="pl">${PL.map((p,i)=>`<option value="${i}" ${lv("plank")===i?"selected":""}>${p}</option>`).join("")}</select>
+ <label for="ps">Tijd in seconden</label><input id="ps" type="number" min="1" max="300">
+ <div class="chk"><label><input type="checkbox" id="pok"> Mijn houding bleef correct (rechte lijn, rustige ademhaling)</label></div>
+ <button class="btn" id="psave">Planktijd opslaan</button></div>
+ <div class="card"><h3>Beste correcte planktijd: ${best()} sec</h3>${chart(ok.map(p=>({y:p.sec})),"Planktijd in de tijd")}
+ <p class="sm">Alleen metingen met correcte houding tellen mee.</p></div>
+ <div class="card"><h3>Andere rompoefeningen</h3><p class="sm">Bird-dog, heupbruggen en opstaan uit een stoel trainen ook je romp en benen. Ze staan in je trainingen.</p></div>`;
+ $("psave").onclick=()=>{const sec=+$("ps").value;if(!sec)return;S.plank.push({date:today(),lvl:+$("pl").value,sec,ok:$("pok").checked});S.lv.plank=+$("pl").value;save();renderAll()}}
+
+/* WANDELEN */
+function walkGoal(){const w=S.profile?Math.floor((new Date()-new Date(S.profile.start+"T00:00:00"))/864e5/7):0;const base=S.profile&&S.profile.fit==="Laag"?30:S.profile&&S.profile.fit==="Goed"?90:60;return Math.min(150,base+Math.max(0,w)*5)}
+function weekWalk(){const d=new Date();const mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));const a=iso(mon);return S.walk.filter(x=>x.date>=a).reduce((t,x)=>t+(+x.min||0),0)}
+function renderWandel(){
+ $("t-wandel").innerHTML=`<div class="card"><h2>Wandelen</h2>
+ <p>Langetermijndoel voor volwassenen: 150 minuten matig intensieve beweging per week. Je start rustig. Je weekdoel nu: <b>${walkGoal()} minuten</b>, geleidelijk groeiend. Verdeel het over de week, bijvoorbeeld korte wandelingen op niet-trainingsdagen.</p>
+ <p>Deze week: <b>${weekWalk()}</b> minuten.</p>
+ <label for="wm">Minuten</label><input id="wm" type="number" min="0">
+ <label for="ws">Stappen</label><input id="ws" type="number" min="0">
+ <label for="wk">Afstand (km)</label><input id="wk" type="number" step="0.1" min="0">
+ <label for="we">Hoe zwaar voelde het? (1 = heel licht, 10 = heel zwaar)</label><input id="we" type="number" min="1" max="10">
+ <label for="wp">Pijn of vermoeidheid</label><input id="wp" placeholder="bv. geen, lichte vermoeidheid">
+ <button class="btn" id="wsave">Wandeling opslaan</button></div>
+ <div class="card wrap"><table><tr><th>Datum</th><th>Min</th><th>Stappen</th><th>km</th><th>Zwaar</th><th>Notitie</th></tr>${S.walk.slice().reverse().slice(0,10).map(w=>`<tr><td>${fmt(w.date)}</td><td>${esc(w.min)}</td><td>${esc(w.st)}</td><td>${esc(w.km)}</td><td>${esc(w.eff)}</td><td>${esc(w.p)}</td></tr>`).join("")}</table></div>`;
+ $("wsave").onclick=()=>{S.walk.push({date:today(),min:$("wm").value,st:$("ws").value,km:$("wk").value,eff:$("we").value,p:$("wp").value});save();renderAll()}}
+
+/* VOORUITGANG */
+function renderKracht(){
+ const months={};
+ const add=(d,k,v)=>{if(v===""||v==null||isNaN(+v))return;const m=mIdx(d);(months[m]=months[m]||{})[k]=Math.max((months[m]||{})[k]||0,+v)};
+ S.kracht.forEach(k=>{add(k.date,"stoel",k.stoel);add(k.date,"reps",k.reps);add(k.date,"inspanning",k.inspanning);add(k.date,"kg",k.band)});
+ S.plank.filter(p=>p.ok).forEach(p=>add(p.date,"plank",p.sec));
+ const wm={};S.walk.forEach(w=>{const m=mIdx(w.date);wm[m]=(wm[m]||0)+(+w.min||0)});
+ const rows=[0,1,2,3,4,5].filter(m=>months[m]||wm[m]).map(m=>{const r=months[m]||{};return `<tr><td>${m+1}</td><td>${r.stoel||"–"}</td><td>${r.reps||"–"}</td><td>${r.kg||"–"}</td><td>${r.plank||"–"}</td><td>${wm[m]||"–"}</td><td>${r.inspanning||"–"}</td></tr>`}).join("");
+ const done=S.sessions.filter(s=>s.done);
+ $("t-kracht").innerHTML=`<div class="card"><h2>Kracht en conditie</h2>
+ <label for="ks">Aantal correcte keren opstaan uit een stoel</label><input id="ks" type="number" min="0">
+ <label for="kr">Herhalingen van een oefening (beste set)</label><input id="kr" type="number" min="0">
+ <label for="kb">Gewicht van mijn handgewichten (kg per stuk)</label><input id="kb" type="number" step="0.5" min="0">
+ <label for="ki">Ervaren inspanning (1–10)</label><input id="ki" type="number" min="1" max="10">
+ <button class="btn" id="ksave">Meting opslaan</button>
+ <p class="sm">Planktijd en wandelduur komen uit hun eigen tabbladen.</p></div>
+ <div class="card wrap"><h3>Vooruitgang per maand (beste waarde)</h3>${rows?`<table><tr><th>Maand</th><th>Stoel</th><th>Herh.</th><th>Gewicht kg</th><th>Plank s</th><th>Wandel min</th><th>Inspanning</th></tr>${rows}</table>`:`<p class="sm">Zodra je metingen toevoegt, verschijnt hier je maandoverzicht.</p>`}</div>
+ <div class="card"><h3>Trainingshistoriek</h3><p>${done.length} trainingen voltooid.</p>${done.slice().reverse().slice(0,10).map(s=>`<p class="sm">${fmt(s.date)}${s.note?": "+esc(s.note):""}</p>`).join("")}</div>`;
+ $("ksave").onclick=()=>{S.kracht.push({date:today(),stoel:$("ks").value,reps:$("kr").value,band:$("kb").value,inspanning:$("ki").value});save();renderAll()}}
+
+/* AGENDA */
+function renderAgenda(){
+ if(!S.profile){$("t-agenda").innerHTML=`<div class="card"><p>Vul eerst je gegevens in bij Start.</p></div>`;return}
+ const from=iso(new Date(Date.now()-7*864e5)),to=iso(new Date(Date.now()+35*864e5));
+ const list=S.sessions.filter(s=>s.date>=from&&s.date<=to);
+ $("t-agenda").innerHTML=`<div class="card"><h2>Mijn trainingsagenda</h2><p class="sm">Kan een dag niet? Kies gewoon een andere datum. Zonder druk.</p></div>`+list.map(s=>{const m=mIdx(s.date);return `<div class="card"><h3>${fmt(s.date)} ${s.done?"✓ voltooid":""}</h3>
+ <p class="sm">${nExercises()} oefeningen · ${dose(EX[0],m)} · ongeveer ${S.profile.tijd} min · niveau ${["rustig","rustig+","gemiddeld","gemiddeld+","stevig","onderhoud"][m]}</p>
+ ${s.note?`<p class="sm">Notitie: ${esc(s.note)}</p>`:""}
+ ${s.done?"":`<label for="d_${s.id}">Verplaats naar</label><input type="date" id="d_${s.id}" value="${s.date}" onchange="T.move('${s.id}',this.value)">`}</div>`}).join("")}
+function move(id,d){if(!d)return;const s=S.sessions.find(x=>x.id===id);s.date=d;S.sessions.sort((a,b)=>a.date<b.date?-1:1);save();renderAll()}
+
+function renderAll(){renderVandaag();renderOef();renderPlank();renderWandel();renderKracht();renderAgenda();renderStart()}
+load();renderAll();show(S.profile?"vandaag":"start");
+
+window.T={show,mark,fb,finish,move};
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let V={p:null,log:[]};
+try{const r=localStorage.getItem("tg_voeding");if(r)V=Object.assign(V,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("tg_voeding",JSON.stringify(V))}catch(e){}};
+const TB=[["schema","Dagschema"],["week","Weekmenu"],["recepten","Recepten"],["lijst","Boodschappen"],["log","Dagboek"],["profiel","Gegevens"]];
+const iso=d=>{const z=new Date(d);return z.getFullYear()+"-"+String(z.getMonth()+1).padStart(2,"0")+"-"+String(z.getDate()).padStart(2,"0")};
+function show(k){TB.forEach(([i])=>{$("n-"+i).classList.toggle("on",i===k);$("ntab-"+i).setAttribute("aria-selected",i===k)})}
+$("ntabs").innerHTML=TB.map(([k,l])=>`<button role="tab" id="ntab-${k}" onclick="N.show('${k}')">${l}</button>`).join("");
+function kcal(){const p=V.p;if(!p)return 0;const bmr=10*(+p.wt)+6.25*(+p.len)-5*(+p.age)+(p.gen==="Man"?5:-161);const fl=p.gen==="Man"?1500:1200;return Math.max(fl,Math.round(bmr*(+p.act)*0.85/50)*50)}
+/* Menu-opties met huishoudelijke hoeveelheden; i = ingrediënten voor het uitsluiten van wat je niet lust */
+const MENU={
+Ontbijt:[
+{t:"1 groot bakje ongezoete magere kwark of Griekse yoghurt (ongeveer een halve pot), met 1 handvol noten en 1 stuk fruit",i:["kwark","yoghurt","noten","fruit"]},
+{t:"2 eieren (gekookt of roerei), 2 sneetjes volkorenbrood en 1 plak kaas, met komkommer of paprika ernaast",i:["ei","eieren","brood","kaas","komkommer","paprika"]},
+{t:"5 eetlepels havermout met melk, 1 bakje kwark, 1 stuk fruit en een klein handje noten",i:["havermout","melk","kwark","fruit","noten"]},
+{t:"2 sneetjes volkorenbrood met 3 plakjes kalkoen of kipfilet en 1 gekookt ei, met rauwe groente",i:["brood","kalkoen","kip","ei","groente"]}],
+Lunch:[
+{t:"1 groot bord groentesoep en 2 sneetjes volkorenbrood met 1 gekookt ei of 3 plakjes kipfilet",i:["soep","groente","brood","ei","kip"]},
+{t:"Grote kom salade (sla, komkommer, paprika, wortel) met 1 blikje tonijn of 1 handpalm kip, en 1 sneetje volkorenbrood",i:["sla","komkommer","paprika","wortel","tonijn","vis","kip","brood"]},
+{t:"2 sneetjes volkorenbrood met 2 eieren (gekookt of omelet) en komkommer of radijs, plus 1 stuk fruit",i:["brood","ei","eieren","komkommer","radijs","fruit"]},
+{t:"1 grote kom linzen of kikkererwten (uit blik of pot, afgespoeld) met rauwe groenten en een scheutje olijfolie",i:["linzen","kikkererwten","peulvruchten","groente","olijfolie"]}],
+Avondeten:[
+{t:"1 stuk vis (zo groot als je handpalm), een flinke berg groenten (de helft van je bord) en 2 tot 3 kleine aardappelen met schil",i:["vis","groente","aardappel"]},
+{t:"1 kipfilet (zo groot als je handpalm), gewokte groenten (de helft van je bord) en 1 vuist volkoren rijst of volkoren pasta",i:["kip","groente","rijst","pasta"]},
+{t:"Linzen- of kikkererwtencurry met groenten: 1 groot bord, met 1 kleine vuist rijst",i:["linzen","kikkererwten","peulvruchten","groente","rijst","curry"]},
+{t:"Omelet van 3 eieren met groenten en 1 tot 2 sneetjes volkorenbrood",i:["ei","eieren","groente","brood"]},
+{t:"Een half blok tofu gebakken met groenten (de helft van je bord) en 1 vuist volkoren rijst",i:["tofu","groente","rijst"]}],
+Tussendoor:[
+{t:"1 handvol ongezouten noten",i:["noten"]},
+{t:"1 stuk fruit (appel, peer of sinaasappel)",i:["fruit","appel","peer","sinaasappel"]},
+{t:"Rauwe wortel of paprika met 2 eetlepels hummus",i:["wortel","paprika","hummus","kikkererwten"]},
+{t:"1 klein bakje ongezoete kwark",i:["kwark"]}]};
+function dislikes(){const t=((V.p&&V.p.nl)||"").toLowerCase();return t.split(/[,;\n]+|\ben\b/).map(x=>x.replace(/\b(rauwe?|gekookte?|gebakken|de|het|een)\b/g,"").trim()).filter(x=>x.length>2)}
+function hit(a,b){return(a.length<4||b.length<4)?a===b:(a.includes(b)||b.includes(a))}
+function allowed(opt,dl){return !dl.some(d=>d.split(/\s+/).some(w=>opt.i.some(i=>hit(i,w))))}
+function renderSchema(){
+ const p=V.p;
+ if(!p){$("n-schema").innerHTML=`<div class="card"><h2>Eerst je gegevens</h2><p>Vul een paar gegevens in, dan maak ik je dagschema.</p><button class="btn" onclick="N.show('profiel')">Gegevens invullen</button></div>`;return}
+ const dl=dislikes();
+ const times={Ontbijt:p.t1,Lunch:p.t2,Avondeten:p.t3,Tussendoor:""};
+ const order=["Ontbijt","Lunch","Avondeten"];if(p.snack)order.push("Tussendoor");
+ let h=`<div class="card"><h2>Mijn dagrichtlijn</h2>
+ <p>Je hoeft niets af te wegen. Werk met deze maten:</p>
+ <ul><li><b>Eiwit:</b> bij elk van de 3 maaltijden 1 eiwitportie.</li>
+ <li><b>Groenten:</b> minstens 5 opscheplepels per dag, bijvoorbeeld 2 bij de lunch en 3 bij het avondeten. Op je bord: de helft groenten.</li>
+ <li><b>Fruit:</b> 2 stuks per dag.</li>
+ <li><b>Volkoren:</b> kies volkorenbrood, volkoren rijst of pasta. Zo kom je vanzelf aan genoeg vezels.</li></ul>
+ ${p.nier?`<p class="warn card"><strong>Nierproblemen:</strong> bespreek je eiwitbehoefte eerst met je arts voordat je deze menu’s volgt.</p>`:""}
+ ${dl.length?`<p class="sm">Zonder: ${esc(dl.join(", "))}. Pas dit aan bij Gegevens.</p>`:""}</div>`;
+ order.forEach(m=>{
+  const ok=MENU[m].filter(o=>allowed(o,dl));
+  h+=`<div class="card"><h3>${m}${times[m]?" · "+esc(times[m]):""}</h3><p class="sm">${m==="Tussendoor"?"Kies een van deze opties, alleen als je trek hebt.":"Kies één van deze opties."}</p>
+  ${ok.length?`<ul>${ok.map(o=>`<li>${o.t}</li>`).join("")}</ul>`:`<p class="sm">Met jouw voorkeuren blijft hier geen optie over. Pas je lijst bij Gegevens aan.</p>`}</div>`});
+ h+=`<div class="card"><h3>Wat telt als 1 eiwitportie?</h3><ul>
+ <li>1 stuk vis of kip zo groot als je handpalm</li>
+ <li>1 groot bakje (een halve pot) ongezoete kwark of Griekse yoghurt</li>
+ <li>2 eieren met 1 plak kaas, of 3 eieren in een omelet</li>
+ <li>1 grote kom linzen of kikkererwten</li>
+ <li>Een half blok tofu</li></ul>
+ <h3>Hoeveelheden zonder weegschaal</h3><ul>
+ <li>Handpalm = vis of kip</li><li>Vuist = gekookte rijst of pasta</li><li>Handvol = noten</li><li>Opscheplepel = groenten (5 per dag is het doel)</li></ul>
+ <h3>Na een maaltijd</h3><p>Een wandeling van 10 tot 15 minuten kan je bloedsuikerpiek na het eten verlagen. Dat past bij je wandelprogramma.</p>
+ <h3>Dranken</h3><p>Water, koffie en thee zonder suiker of siroop.</p>
+ <p class="sm">Ruwe schatting van je energiebehoefte met een matig tekort: ongeveer ${kcal()} kcal per dag. Je hoeft niet te tellen; deze porties benaderen dat. Een diëtist kan het verfijnen.</p></div>`;
+ $("n-schema").innerHTML=h}
+function renderLog(){
+ const from=iso(new Date(Date.now()-6*864e5)),w=V.log.filter(x=>x.date>=from);
+ const avg=k=>{const a=w.map(x=>+x[k]).filter(v=>!isNaN(v));return a.length?(Math.round(a.reduce((s,v)=>s+v,0)/a.length*10)/10):"–"};
+ $("n-log").innerHTML=`<div class="card"><h2>Dagboek</h2><p class="sm">Schat het gewoon. Een dag overslaan is geen probleem.</p>
+ <label for="v_ep">Eiwitporties vandaag (doel 3)</label><select id="v_ep">${[0,1,2,3,4].map(n=>`<option ${n===3?"selected":""}>${n}</option>`).join("")}</select>
+ <label for="v_gr">Opscheplepels groenten (doel 5)</label><input id="v_gr" type="number" min="0" max="15">
+ <label for="v_fr">Stuks fruit (doel 2)</label><input id="v_fr" type="number" min="0" max="10">
+ <label for="v_no">Notitie</label><input id="v_no" placeholder="bv. goed gegeten, drukke dag">
+ <button class="btn" id="v_sv">Dag opslaan</button></div>
+ <div class="card"><h3>Gemiddelde laatste 7 dagen</h3><p>Eiwitporties: ${avg("pe")} (doel 3)<br>Opscheplepels groenten: ${avg("gl")} (doel 5)<br>Stuks fruit: ${avg("fr")} (doel 2)</p></div>
+ <div class="card wrap"><table><tr><th>Datum</th><th>Eiwit</th><th>Groenten</th><th>Fruit</th><th>Notitie</th></tr>${V.log.filter(x=>x.pe!=null).slice().reverse().slice(0,10).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.pe)}</td><td>${esc(x.gl)}</td><td>${esc(x.fr)}</td><td>${esc(x.no)}</td></tr>`).join("")}</table></div>`;
+ $("v_sv").onclick=()=>{V.log.push({date:iso(new Date()),pe:$("v_ep").value,gl:$("v_gr").value,fr:$("v_fr").value,no:$("v_no").value});save();renderAll()}}
+function renderProfiel(){
+ const p=V.p||{};
+ $("n-profiel").innerHTML=`<div class="card"><h2>Mijn gegevens voor voeding</h2>
+ <label for="v_len">Lengte (cm)</label><input id="v_len" type="number" value="${esc(p.len)}">
+ <label for="v_gen">Geslacht (voor de energieschatting)</label><select id="v_gen"><option ${p.gen==="Vrouw"?"selected":""}>Vrouw</option><option ${p.gen==="Man"?"selected":""}>Man</option></select>
+ <label for="v_age">Leeftijd</label><input id="v_age" type="number" value="${esc(p.age)}">
+ <label for="v_wt">Huidig gewicht (kg)</label><input id="v_wt" type="number" step="0.1" value="${esc(p.wt)}">
+ <label for="v_act">Dagelijkse activiteit</label><select id="v_act"><option value="1.3" ${p.act==="1.3"?"selected":""}>Weinig actief</option><option value="1.45" ${p.act==="1.45"?"selected":""}>Matig actief</option></select>
+ <label for="v_t1">Tijd ontbijt</label><input id="v_t1" type="time" value="${esc(p.t1||"08:00")}">
+ <label for="v_t2">Tijd lunch</label><input id="v_t2" type="time" value="${esc(p.t2||"12:30")}">
+ <label for="v_t3">Tijd avondeten</label><input id="v_t3" type="time" value="${esc(p.t3||"18:30")}">
+ <div class="chk"><label><input type="checkbox" id="v_sn" ${p.snack?"checked":""}> Ik eet graag iets tussendoor</label>
+ <label><input type="checkbox" id="v_ni" ${p.nier?"checked":""}> Ik heb nierproblemen</label>
+ <label><input type="checkbox" id="v_me" ${p.med?"checked":""}> Ik gebruik medicatie die mijn bloedsuiker verlaagt</label></div>
+ ${p.med?`<p class="warn card"><strong>Bespreek je eetschema en beweging met je arts of apotheker,</strong> zeker bij medicatie die een lage bloedsuiker kan geven.</p>`:""}
+ <label for="v_nl">Wat lust of verdraag ik niet? (scheid met een komma)</label><textarea id="v_nl" placeholder="bv. tomaat, vis, noten">${esc(p.nl)}</textarea>
+ <button class="btn" id="v_go">Opslaan</button></div>`;
+ $("v_go").onclick=()=>{
+  if(!$("v_len").value||!$("v_age").value||!$("v_wt").value){alert("Vul lengte, leeftijd en gewicht in.");return}
+  V.p={len:$("v_len").value,gen:$("v_gen").value,age:$("v_age").value,wt:$("v_wt").value,act:$("v_act").value,t1:$("v_t1").value,t2:$("v_t2").value,t3:$("v_t3").value,snack:$("v_sn").checked,nier:$("v_ni").checked,med:$("v_me").checked,nl:$("v_nl").value};
+  save();renderAll();show("schema")}}
+
+/* RECEPTEN (4 porties per keer, hoeveelheden in huishoudmaten) */
+const BEW="Bewaar afgedekt maximaal 3 dagen in de koelkast. Vries extra porties in (soep ongeveer 3 maanden) en verwarm tot het kookt.";
+const REC=[
+{n:"Vullende linzensoep met wortel en spinazie",c:"L",t:45,k:["linzen","soep","ui","knoflook","wortel","bleekselderij","spinazie","ei"],
+ ing:[[1,"ui","G"],[3,"teen knoflook","G"],[3,"wortel","G"],[2,"stengel bleekselderij","G"],[2,"hand spinazie","G"],[1.5,"kop rode linzen","V"],[2,"bouillonblokje","V"],[4,"ei","Z"]],pan:["olijfolie","komijn"],
+ st:["Snijd 1 ui, 3 tenen knoflook, 3 wortels en 2 stengels bleekselderij in kleine stukjes.","Verwarm 1 eetlepel olijfolie in een grote pan en bak ui en knoflook 3 minuten zachtjes.","Voeg wortel, selderij en 1 theelepel komijn toe en bak nog 3 minuten.","Spoel 1,5 kop rode linzen af en doe ze in de pan met 1,8 liter water en 2 bouillonblokjes.","Laat 20 minuten zachtjes koken tot de linzen zacht zijn. Kook ondertussen 4 eieren hard (10 minuten).","Roer 2 handen spinazie erdoor tot ze geslonken zijn. Mix een deel met een staafmixer als je de soep romig wilt."],
+ po:"1 groot bord (een kwart van de pan) met 1 gekookt ei en 1 tot 2 sneetjes volkorenbrood. Zo heb je ongeveer 1 eiwitportie."},
+{n:"Kippensoep met groenten en volkoren pasta",c:"LD",t:40,k:["kip","soep","ui","wortel","prei","pasta","gerst","peterselie"],
+ ing:[[3,"kipfilet","Z"],[1,"ui","G"],[3,"wortel","G"],[2,"stengel prei","G"],[2,"bouillonblokje","V"],[1,"kop volkoren pasta of parelgerst","V"],[1,"bosje peterselie","G"]],pan:["zout","peper"],
+ st:["Breng 1,5 liter water met 2 bouillonblokjes aan de kook en leg de 3 kipfilets erin. Laat 12 tot 15 minuten zachtjes koken, tot er niets roze meer is.","Haal de kip eruit. Snijd ondertussen 1 ui, 3 wortels en 2 stengels prei in stukjes.","Doe de groenten in de bouillon en laat 10 minuten koken.","Voeg 1 kop volkoren pasta of parelgerst toe en kook volgens de verpakking.","Trek de kip met 2 vorken uit elkaar en doe terug in de soep. Strooi er peterselie over."],
+ po:"1 groot bord (een kwart van de pan) met 1 sneetje volkorenbrood. Ongeveer driekwart eiwitportie; eet er desnoods een bakje kwark of een ei bij."},
+{n:"Romige witte bonen-bloemkoolsoep",c:"L",t:30,k:["bonen","bloemkool","soep","ui","knoflook","yoghurt","kwark","ei"],
+ ing:[[1,"bloemkool","G"],[1,"ui","G"],[2,"teen knoflook","G"],[2,"blik witte bonen","V"],[2,"bouillonblokje","V"],[1,"bakje ongezoete Griekse yoghurt of kwark","Z"],[4,"ei","Z"]],pan:["olijfolie"],
+ st:["Snijd de bloemkool in roosjes en de ui en knoflook fijn.","Bak ui en knoflook 3 minuten in 1 eetlepel olijfolie.","Voeg de bloemkool, 2 afgespoelde blikken witte bonen, 1,2 liter water en 2 bouillonblokjes toe.","Laat 15 minuten koken tot de bloemkool zacht is. Kook ondertussen 4 eieren hard.","Mix met een staafmixer tot een romige soep. Serveer met 1 eetlepel yoghurt."],
+ po:"1 groot bord met 1 gekookt ei en 1 tot 2 sneetjes volkorenbrood. Zo heb je ongeveer 1 eiwitportie."},
+{n:"Ovenfrittata met spinazie en paprika",c:"LB",t:40,k:["ei","eieren","spinazie","paprika","ui","kaas"],
+ ing:[[8,"ei","Z"],[2,"hand spinazie","G"],[1,"paprika","G"],[1,"ui","G"],[1,"handvol geraspte kaas","Z"]],pan:["olijfolie","zout","peper"],
+ st:["Verwarm de oven voor op 190 °C. Snijd 1 ui en 1 paprika in kleine stukjes.","Bak ze 5 minuten in een ovenvaste pan met 1 eetlepel olijfolie. Roer er 2 handen spinazie door tot ze geslonken zijn.","Klop 8 eieren los met een snufje zout en peper en giet ze over de groenten. Strooi 1 handvol geraspte kaas erover.","Zet 20 tot 25 minuten in de oven tot het midden stevig is. Gebruik je geen ovenvaste pan, doe de groenten dan in een bakvorm.","Laat even rusten en snijd in 4 stukken."],
+ po:"1 stuk (2 eieren) met 2 sneetjes volkorenbrood en rauwe groente. Zo heb je ongeveer 1 eiwitportie. Ook koud lekker."},
+{n:"Kikkererwtencurry met spinazie en bloemkool",c:"D",t:40,k:["kikkererwten","curry","bloemkool","spinazie","ui","knoflook","rijst","kokos","ei"],
+ ing:[[3,"blik kikkererwten","V"],[1,"blik kokosmelk (light)","V"],[1,"ui","G"],[3,"teen knoflook","G"],[1,"bloemkool","G"],[2,"hand spinazie","G"],[1,"kop volkoren rijst (droog)","V"],[4,"ei","Z"]],pan:["olijfolie","kerriepoeder"],
+ st:["Kook 1 kop volkoren rijst volgens de verpakking. Dat geeft ongeveer 4 vuisten rijst. Kook ook 4 eieren hard.","Bak 1 gesnipperde ui en 3 tenen knoflook 3 minuten in 1 eetlepel olijfolie. Voeg 2 eetlepels kerriepoeder toe en bak 1 minuut mee.","Voeg de bloemkoolroosjes, 3 afgespoelde blikken kikkererwten, 1 blik kokosmelk en een halve liter water toe.","Laat 15 minuten zachtjes koken. Roer er 2 handen spinazie door tot ze geslonken zijn."],
+ po:"1 groot bord curry, 1 vuist rijst en 1 gekookt ei. Zo heb je ongeveer 1 eiwitportie."},
+{n:"Kip uit de oven met groenten en aardappeltjes",c:"D",t:50,k:["kip","broccoli","paprika","courgette","aardappel","ui"],
+ ing:[[4,"kipfilet","Z"],[1,"broccoli","G"],[2,"paprika","G"],[1,"courgette","G"],[12,"kleine aardappel","G"],[1,"ui","G"]],pan:["olijfolie","paprikapoeder","zout","peper"],
+ st:["Verwarm de oven voor op 200 °C. Halveer 12 kleine aardappelen (met schil), meng ze met 1 eetlepel olijfolie en zet 15 minuten in de oven op een bakplaat.","Snijd 1 broccoli in roosjes, 2 paprika’s, 1 courgette en 1 ui in stukken. Meng met 1 eetlepel olijfolie.","Bestrooi 4 kipfilets met paprikapoeder, zout en peper.","Leg kip en groenten bij de aardappelen op de plaat. Zet nog 25 tot 30 minuten in de oven, tot de kip gaar is en er niets roze meer is."],
+ po:"1 kipfilet, de helft van je bord groenten en 3 aardappeltjes. Ongeveer 1 eiwitportie."}
+];
+const SEC={G:"Groente en fruit",Z:"Vlees, ei en zuivel",V:"Voorraad"};
+const DAG=["Maandag","Dinsdag","Woensdag","Donderdag","Vrijdag","Zaterdag","Zondag"];
+function plan(){
+ const dl=dislikes(),rs=REC.filter(r=>allowed({i:r.k},dl));
+ const L=rs.filter(r=>r.c.includes("L")),off=Math.floor(Date.now()/(7*864e5))+(V.off||0);
+ if(!L.length)return null;
+ const l1=L[off%L.length],l2=L.length>1?L[(off+1)%L.length]:l1;
+ let D=rs.filter(r=>r.c.includes("D")&&r!==l1&&r!==l2);if(!D.length)D=rs.filter(r=>r.c.includes("D"));
+ if(!D.length)return null;
+ return{l1,l2,d1:D[off%D.length],d2:D.length>1?D[(off+1)%D.length]:D[0],dl}}
+function renderWeek(){
+ if(!V.p){$("n-week").innerHTML=`<div class="card"><p>Vul eerst je gegevens in.</p><button class="btn" onclick="N.show('profiel')">Gegevens invullen</button></div>`;return}
+ const P=plan();
+ if(!P){$("n-week").innerHTML=`<div class="card"><p>Met jouw voorkeuren blijft er geen weekmenu over. Pas je lijst bij Gegevens aan.</p></div>`;return}
+ const dl=P.dl,ob=MENU.Ontbijt.filter(o=>allowed(o,dl));
+ let h=`<div class="card"><h2>Mijn weekmenu</h2><p class="sm">Je kookt twee keer per week een grote portie. Elk recept is voor 4 porties. Wat je niet binnen 3 dagen opeet, vries je in.</p>
+ <h3>Kookmomenten</h3><ul><li><b>Zondag:</b> ${P.l1.n} en ${P.d1.n}</li><li><b>Donderdag:</b> ${P.l2.n}${P.d2===P.d1?" en nog een keer hetzelfde avondeten":" en "+P.d2.n}</li></ul>
+ <button class="btn g" onclick="N.next()">Ander weekmenu</button></div>`;
+ DAG.forEach((d,i)=>{const l=i<4?P.l1:P.l2,a=i<4?P.d1:P.d2;
+  h+=`<div class="card"><h3>${d}</h3><p class="sm"><b>Ontbijt:</b> ${ob.length?ob[i%ob.length].t:"zie Dagschema"}</p><p class="sm"><b>Lunch:</b> ${l.n}</p><p class="sm"><b>Avondeten:</b> ${a.n}</p></div>`});
+ h+=`<div class="card"><h3>Zo blijft soep vullend</h3><ul><li>Kies soepen met linzen, bonen of kip: eiwit en vezels verzadigen.</li><li>Eet er altijd een eiwitbijgerecht bij (ei, kaas, kwark) en volkorenbrood.</li><li>Eet een groot bord en neem de tijd.</li><li>Heb je daarna toch honger, eet dan een stuk fruit of een handvol noten.</li></ul></div>`;
+ $("n-week").innerHTML=h}
+function renderRecepten(){
+ const dl=dislikes(),rs=REC.filter(r=>allowed({i:r.k},dl));
+ let h=`<div class="card"><h2>Recepten</h2><p class="sm">Alle recepten zijn voor 4 porties. Je hoeft niets af te wegen. Een kop is een gewone koffiekop.${dl.length?" Zonder: "+esc(dl.join(", "))+".":""}</p></div>`;
+ h+=rs.map(r=>`<div class="card"><h3>${r.n}</h3><p class="sm">4 porties · ongeveer ${r.t} minuten</p>
+ <details><summary>Ingrediënten en bereiding</summary><h3>Ingrediënten</h3><ul>${r.ing.map(x=>`<li>${String(x[0]).replace(".",",")}× ${x[1]}</li>`).join("")}</ul><p class="sm">Heb je thuis: ${r.pan.join(", ")}</p><h3>Bereiding</h3><ol>${r.st.map(x=>`<li>${x}</li>`).join("")}</ol></details>
+ <p><b>Eén portie:</b> ${r.po}</p><p class="sm">${BEW}</p></div>`).join("");
+ $("n-recepten").innerHTML=h}
+function renderLijst(){
+ const P=V.p&&plan();
+ if(!P){$("n-lijst").innerHTML=`<div class="card"><p>Eerst een weekmenu nodig. Vul je gegevens in.</p></div>`;return}
+ const agg={};
+ [P.l1,P.l2,P.d1,P.d2].forEach(r=>r.ing.forEach(([q,n,s])=>{const o=agg[n]=agg[n]||{q:0,s};o.q+=q}));
+ const pan=new Set();[P.l1,P.l2,P.d1,P.d2].forEach(r=>r.pan.forEach(x=>pan.add(x)));
+ const item=(key,txt)=>`<label><input type="checkbox" ${V.chk&&V.chk[key]?"checked":""} onchange="N.chk('${esc(key)}',this.checked)"> ${txt}</label>`;
+ let h=`<div class="card"><h2>Boodschappen deze week</h2><p class="sm">Voor de recepten van je weekmenu. Controleer wat je al hebt.</p><button class="btn g" onclick="N.clear()">Vinkjes wissen</button></div>`;
+ Object.keys(SEC).forEach(s=>{const ks=Object.keys(agg).filter(k=>agg[k].s===s);if(!ks.length)return;
+  h+=`<div class="card chk"><h3>${SEC[s]}</h3>${ks.map(k=>item(k,`${String(Math.round(agg[k].q*10)/10).replace(".",",")}× ${k}`)).join("")}</div>`});
+ h+=`<div class="card chk"><h3>Ontbijt en tussendoor</h3>${["volkorenbrood (1 brood)","ongezoete kwark of Griekse yoghurt (1 grote pot)","havermout","ongezouten noten","fruit (ongeveer 14 stuks)"].map(x=>item(x,x)).join("")}</div>
+ <div class="card chk"><h3>Voorraadkast</h3>${[...pan].map(x=>item(x,x)).join("")}</div>`;
+ $("n-lijst").innerHTML=h}
+function chk(k,v){V.chk=V.chk||{};V.chk[k]=v;save()}
+function clear(){V.chk={};save();renderLijst()}
+function next(){V.off=(V.off||0)+1;save();renderWeek();renderLijst()}
+function renderAll(){renderSchema();renderWeek();renderRecepten();renderLijst();renderLog();renderProfiel()}
+renderAll();show(V.p?"schema":"profiel");
+window.N={show,chk,next,clear};
+})();
+</script>
+<script>
+(function(){
+
+const TABS=[["oliën","Mijn oliën"],["bewijs","Bewijs"],["rust","Ontspanning"],["veilig","Veilig gebruik"]];
+let oils=[],logs=[],editId=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function load(){try{oils=JSON.parse(localStorage.getItem("oils")||"[]");logs=JSON.parse(localStorage.getItem("olog")||"[]")}catch(e){oils=[];logs=[]}}
+function store(){try{localStorage.setItem("oils",JSON.stringify(oils));localStorage.setItem("olog",JSON.stringify(logs))}catch(e){}}
+function show(k){TABS.forEach(([i])=>{$("t-"+i).classList.toggle("on",i===k);$("tab-"+i).setAttribute("aria-selected",i===k)});}
+$("otabs").innerHTML=TABS.map(([k,l])=>`<button role="tab" id="tab-${k}" onclick="O.show('${k}')">${l}</button>`).join("");
+function status(d){if(!d)return"";const t=new Date(d+"T00:00:00"),n=new Date();n.setHours(0,0,0,0);const days=Math.round((t-n)/864e5);const f=t.toLocaleDateString("nl-NL");
+ if(days<0)return`<span class="tag w">Verlopen op ${f} – niet meer gebruiken</span>`;
+ if(days<=60)return`<span class="tag w">Verloopt binnenkort (${f})</span>`;
+ return`<span class="tag">Houdbaar tot ${f}</span>`}
+function render(){
+ $("ask").hidden=oils.length>0;
+ $("list").innerHTML=oils.map(o=>`<div class="card"><div class="row"><div><h2>${esc(o.naam)}</h2><span class="sm">${esc(o.merk)}</span></div><div><button class="btn ghost" onclick="O.edit('${o.id}')">Wijzig</button> <button class="btn ghost" onclick="O.del('${o.id}')">Verwijder</button></div></div>
+ <p>${status(o.ver)} <span class="tag">${esc(o.hoe)}</span></p>
+ ${o.sam?`<p class="sm"><b>Samenstelling:</b> ${esc(o.sam)}</p>`:""}
+ ${o.geb?`<p class="sm"><b>Etiket:</b> ${esc(o.geb)}</p>`:""}
+ ${/huid/i.test(o.hoe)?`<p class="sm"><b>Let op:</b> alleen gebruiken zoals het etiket of je arts, apotheker of aromatherapeut adviseert.</p>`:""}</div>`).join("");
+ const ok=oils.filter(o=>!o.ver||new Date(o.ver+"T23:59:59")>=new Date());
+ $("gol").innerHTML=ok.map(o=>`<option value="${esc(o.naam)}">${esc(o.naam)}</option>`).join("");
+ $("rustempty").hidden=ok.length>0;$("g").hidden=ok.length==0;
+ $("glist").innerHTML=logs.slice().reverse().slice(0,15).map(l=>`<div class="card"><b>${esc(l.ol)}</b> · ${esc(l.mo)}<br><span class="sm">${new Date(l.d).toLocaleDateString("nl-NL")} · geur ${esc(l.aa)}/5 · rustiger: ${esc(l.ru)}</span></div>`).join("");
+}
+$("save").onclick=()=>{const n=$("naam").value.trim();if(!n){$("naam").focus();return}
+ const o={id:editId||String(Date.now()),naam:n,merk:$("merk").value.trim(),sam:$("sam").value.trim(),geb:$("geb").value.trim(),ver:$("ver").value,hoe:$("hoe").value};
+ const i=oils.findIndex(x=>x.id===o.id);if(i>=0)oils[i]=o;else oils.push(o);
+ store();reset();render()};
+function reset(){editId=null;$("f").reset();$("merk").value="doTERRA";$("ftitle").textContent="Olie toevoegen";$("cancel").hidden=true}
+$("cancel").onclick=reset;
+function edit(id){const o=oils.find(x=>x.id===id);if(!o)return;editId=id;$("naam").value=o.naam;$("merk").value=o.merk;$("sam").value=o.sam;$("geb").value=o.geb;$("ver").value=o.ver;$("hoe").value=o.hoe;$("ftitle").textContent="Olie wijzigen";$("cancel").hidden=false;$("naam").scrollIntoView()}
+function del(id){oils=oils.filter(x=>x.id!==id);store();render()}
+$("gsave").onclick=()=>{if(!$("gol").value)return;logs.push({d:Date.now(),ol:$("gol").value,mo:$("gmo").value,aa:$("gaa").value,ru:$("gru").value});store();render()};
+load();render();show("oliën");
+
+window.O={show,edit,del};
+})();
+</script>
+<script>
+(function(){
+const M=[["training","Training"],["voeding","Voeding"],["oliën","Oliën"]];
+const nav=document.getElementById("topnav");
+nav.innerHTML=M.map(([k,l])=>`<button role="tab" id="top-${k}" onclick="G.go('${k}')">${l}</button>`).join("");
+function go(k){M.forEach(([i])=>{document.getElementById("m-"+i).classList.toggle("on",i===k);document.getElementById("top-"+i).setAttribute("aria-selected",i===k)});try{history.replaceState(null,"","#"+k)}catch(e){}window.scrollTo(0,0)}
+window.G={go};
+const h=decodeURIComponent(location.hash.slice(1));go(M.some(m=>m[0]===h)?h:"training");
+})();
+</script>
+</body>
+</html>
